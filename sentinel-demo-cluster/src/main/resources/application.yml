@@ -1,0 +1,35 @@
+﻿server:
+  port: 8082
+
+spring:
+  application:
+    name: sentinel-demo-cluster
+
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8721
+      eager: true
+      web-context-unify: true
+
+# 集群限流配置
+sentinel:
+  cluster:
+    # 是否作为Token Server运行
+    server:
+      enabled: false
+      port: 10087
+    # 是否作为Token Client运行
+    client:
+      enabled: true
+      server-addr: localhost:10087
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always

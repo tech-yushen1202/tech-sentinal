@@ -1,0 +1,59 @@
+﻿server:
+  port: 8081
+
+spring:
+  application:
+    name: sentinel-demo-nacos
+
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8720
+      eager: true
+      web-context-unify: true
+      datasource:
+        flow:
+          nacos:
+            server-addr: localhost:8848
+            data-id: sentinel-demo-nacos-flow-rules
+            group-id: SENTINEL_GROUP
+            rule-type: flow
+            namespace: public
+        degrade:
+          nacos:
+            server-addr: localhost:8848
+            data-id: sentinel-demo-nacos-degrade-rules
+            group-id: SENTINEL_GROUP
+            rule-type: degrade
+            namespace: public
+        system:
+          nacos:
+            server-addr: localhost:8848
+            data-id: sentinel-demo-nacos-system-rules
+            group-id: SENTINEL_GROUP
+            rule-type: system
+            namespace: public
+        authority:
+          nacos:
+            server-addr: localhost:8848
+            data-id: sentinel-demo-nacos-authority-rules
+            group-id: SENTINEL_GROUP
+            rule-type: authority
+            namespace: public
+        param-flow:
+          nacos:
+            server-addr: localhost:8848
+            data-id: sentinel-demo-nacos-param-flow-rules
+            group-id: SENTINEL_GROUP
+            rule-type: param-flow
+            namespace: public
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always

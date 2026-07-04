@@ -1,0 +1,29 @@
+﻿[
+    {
+        "resource": "flow-qps-test",
+        "limitApp": "default",
+        "grade": 0,
+        "count": 5,
+        "strategy": 0,
+        "controlBehavior": 0,
+        "clusterMode": false
+    },
+    {
+        "resource": "flow-thread-test",
+        "limitApp": "default",
+        "grade": 1,
+        "count": 3,
+        "strategy": 0,
+        "controlBehavior": 0,
+        "clusterMode": false
+    },
+    {
+        "resource": "annotation-test",
+        "limitApp": "default",
+        "grade": 0,
+        "count": 10,
+        "strategy": 0,
+        "controlBehavior": 0,
+        "clusterMode": false
+    }
+]

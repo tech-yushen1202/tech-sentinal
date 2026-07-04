@@ -1,0 +1,7 @@
+﻿[
+    {
+        "resource": "authority-test",
+        "strategy": 0,
+        "limitApp": "appA,appB"
+    }
+]
